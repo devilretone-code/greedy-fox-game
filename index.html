@@ -1,49 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#063f32">
-<title>Greedy Fox — Emerald Wheel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#062f27">
+<title>Greedy Fox — Food Wheel</title>
 <style>
-:root{--green:#063f32;--deep:#032a23;--gold:#e7c66b;--cream:#fff4d5;--mint:#b9e0c8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 8%,#238461 0,#0b5944 35%,#032a23 100%);display:grid;place-items:center}
-main{width:min(940px,100%);text-align:center}.topline{font:700 11px Arial;letter-spacing:3px;text-transform:uppercase;color:#e9d69a}
-h1{font-size:clamp(2.2rem,7vw,4rem);color:var(--gold);text-shadow:0 4px 14px #001b15;margin:7px 0 2px}.tagline{color:#d5e7d9;font:14px Arial}
-.panel{max-width:700px;margin:22px auto 0;padding:clamp(14px,4vw,28px);border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,#0b6049ed,#032a23f2);box-shadow:0 18px 50px #001b1599}
-.wheel-wrap{position:relative;width:min(78vw,440px);aspect-ratio:1;margin:8px auto 24px}
-.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 5px #744e20,0 12px 30px #001b15;position:relative;overflow:hidden;transition:transform 4.6s cubic-bezier(.12,.72,.08,1);background:conic-gradient(from -22.5deg,#e5bd57 0 45deg,#17664c 45deg 90deg,#dcae45 90deg 135deg,#0d513f 135deg 180deg,#e5bd57 180deg 225deg,#17664c 225deg 270deg,#dcae45 270deg 315deg,#0d513f 315deg 360deg)}
-.slice{position:absolute;left:50%;top:50%;width:44%;transform-origin:0 0;font:bold clamp(10px,2.3vw,15px) Arial;color:#fff8dc;text-shadow:0 2px 3px #18251d;white-space:nowrap}
-.s1{transform:rotate(22.5deg) translate(9px,-10px)}.s2{transform:rotate(67.5deg) translate(9px,-10px)}.s3{transform:rotate(112.5deg) translate(9px,-10px)}.s4{transform:rotate(157.5deg) translate(9px,-10px)}.s5{transform:rotate(202.5deg) translate(9px,-10px)}.s6{transform:rotate(247.5deg) translate(9px,-10px)}.s7{transform:rotate(292.5deg) translate(9px,-10px)}.s8{transform:rotate(337.5deg) translate(9px,-10px)}
-.pointer{position:absolute;z-index:4;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:40px solid #fff0bd;filter:drop-shadow(0 3px 2px #111)}
-.hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;border-radius:50%;border:5px solid var(--gold);background:radial-gradient(circle,#197553,#032d24);display:grid;place-items:center;font-size:clamp(32px,8vw,55px);box-shadow:0 4px 12px #001b15}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}button{border:2px solid var(--gold);background:linear-gradient(#f1d681,#c38c2e);color:#2b210c;font-weight:bold;font-size:16px;letter-spacing:1.5px;padding:13px 28px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #76521f;touch-action:manipulation}
-button.secondary{background:linear-gradient(#1c7658,#084431);color:var(--cream);box-shadow:0 5px 0 #02271e}button:disabled{opacity:.6;cursor:wait}
-.result{min-height:36px;margin:20px 0 8px;color:#ffe29a;font-size:clamp(19px,4vw,25px);font-weight:bold}
-.stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font:13px Arial;color:var(--mint);margin-top:10px}
-.history{margin:18px auto 0;max-width:520px;text-align:left;border-top:1px solid #d9bd6c66;padding-top:12px}.history h2{font:700 13px Arial;letter-spacing:1px;color:var(--gold);text-align:center}
-#historyList{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}#historyList li{font:12px Arial;padding:7px 10px;border:1px solid #d9bd6c66;border-radius:99px;background:#ffffff0b}
-.note{font:11px Arial;color:#c2d5c8;margin:16px 0 0}@media(max-width:420px){body{padding:10px}.panel{border-radius:22px}.wheel{border-width:6px}.slice{font-size:9px}.actions button{padding:12px 22px}}
-</style></head>
-<body><main>
-<div class="topline">Emerald Wheel · Food Spin Demo</div><h1>🦊 Greedy Fox</h1><div class="tagline">Give the wheel a spin and see what the fox picks!</div>
-<section class="panel" aria-label="Greedy Fox game">
-<div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel" aria-label="Eight food choices">
-<div class="slice s1">SALAD</div><div class="slice s2">BROCCOLI</div><div class="slice s3">CORN</div><div class="slice s4">CARROT</div><div class="slice s5">CHICKEN</div><div class="slice s6">FISH</div><div class="slice s7">PIZZA</div><div class="slice s8">BURGER</div>
-</div><div class="hub">🦊</div></div>
-<div class="actions"><button id="spin" type="button">SPIN THE WHEEL</button><button id="reset" class="secondary" type="button">RESET</button></div>
-<div class="result" id="result" role="status" aria-live="polite">Ready when you are!</div>
-<div class="stats"><span>ROUND: <strong id="round">0</strong></span><span>LAST PICK: <strong id="lastPick">—</strong></span></div>
-<div class="history"><h2>RECENT PICKS</h2><ul id="historyList"><li>No spins yet</li></ul></div>
-<p class="note">Demo game · Random food reveal · No betting or prizes</p>
-</section></main>
+:root{--deep:#052d25;--green:#07513f;--green2:#0b6b50;--gold:#e6bd58;--cream:#fff0b7;--ink:#241b0b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#020b09;color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;justify-content:center;padding:14px}
+.app{width:min(100%,520px);min-height:calc(100vh - 28px);border:3px solid var(--gold);border-radius:30px;background:radial-gradient(ellipse at 50% 43%,#28603d 0%,#123f30 46%,#062d25 82%);box-shadow:0 0 0 7px #0a201a,0 18px 50px #000;overflow:hidden;position:relative}
+header{height:76px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #b58e3d66;background:#06372d;position:relative}
+.brand{font-size:clamp(22px,6vw,29px);font-weight:900;letter-spacing:1px;color:#ffdf80;text-shadow:0 2px #79531b}
+.brand span{margin:0 8px}
+.icon-btn{position:absolute;right:16px;width:44px;height:44px;border:1px solid #c6a44e;border-radius:50%;background:#0a4939;color:#ffe6a0;font-size:22px}
+main{padding:18px 12px 24px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 8px 10px}
+.pill{border:1px solid #c4a34c;border-radius:30px;padding:8px 17px;background:#093e31;font-weight:800}
+.wheel-wrap{width:min(94vw,440px);aspect-ratio:1;margin:6px auto 22px;position:relative;display:grid;place-items:center}
+.ring{position:absolute;inset:8%;border:12px solid #b88936;border-radius:50%;box-shadow:inset 0 0 0 7px #f4d77b,0 0 0 4px #513817,0 10px 24px #0008;background:radial-gradient(circle,#173e2d 0 55%,#6c4a1d 56% 59%,transparent 60%)}
+.spoke{position:absolute;width:3px;height:40%;background:#d7ad4f;left:calc(50% - 1.5px);top:10%;transform-origin:50% 100%;opacity:.8}
+.food{position:absolute;width:25%;aspect-ratio:1;border:6px solid #e7c35f;border-radius:50%;background:radial-gradient(circle at 35% 25%,#16765a,#064637 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 5px 10px #0008;transform:translate(-50%,-50%);z-index:2}
+.food .emoji{font-size:clamp(28px,8vw,43px);line-height:1.1}
+.food .name{font-size:clamp(9px,2.5vw,12px);font-weight:800;margin-top:3px;color:#fff1bb}
+.food:nth-of-type(2){left:50%;top:10%}.food:nth-of-type(3){left:78%;top:23%}.food:nth-of-type(4){left:90%;top:50%}.food:nth-of-type(5){left:78%;top:77%}.food:nth-of-type(6){left:50%;top:90%}.food:nth-of-type(7){left:22%;top:77%}.food:nth-of-type(8){left:10%;top:50%}.food:nth-of-type(9){left:22%;top:23%}
+.center{position:absolute;z-index:4;width:43%;aspect-ratio:1;border-radius:50%;border:9px solid #dcb44e;background:radial-gradient(circle at 45% 30%,#e8b45b,#995a22 58%,#4b3019);box-shadow:0 0 0 5px #62441d,0 8px 18px #0009;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.fox{font-size:clamp(42px,12vw,66px);line-height:1.1}
+#countdown{font-size:23px;font-weight:900;color:#fff2bd;margin-top:2px}
+.center small{font-size:11px;color:#fff6d6}
+.spin{display:block;margin:0 auto 18px;border:2px solid #ffe49a;border-radius:28px;padding:14px 48px;background:linear-gradient(#f7d979,#bd852c);color:#34220b;font-size:19px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 0 #75501e;cursor:pointer}
+.spin:disabled{opacity:.65;cursor:wait}
+.panel{margin:14px 8px 0;padding:14px;border:1px solid #c49b45;border-radius:22px;background:#052e26d9;box-shadow:inset 0 0 0 2px #ffffff0b}
+.panel-title{font-weight:900;color:#ffe6a0;margin-bottom:10px}
+.history{display:flex;gap:8px;flex-wrap:wrap;min-height:42px}
+.history-item{width:42px;height:42px;border-radius:50%;background:#0a5844;border:2px solid #d5ad50;display:grid;place-items:center;font-size:24px;position:relative}
+.history-item span{position:absolute;bottom:-13px;font-size:8px;background:#f1d16e;color:#2b210e;padding:1px 5px;border-radius:8px;font-weight:900}
+.status{text-align:center;font-weight:900;color:#a8edc9;min-height:24px;margin:10px 0 0}
+.footer{display:flex;gap:10px;margin:14px 8px 0}
+.stat{flex:1;border:1px solid #c49b45;border-radius:18px;padding:12px;background:#073c30;text-align:center}
+.stat strong{display:block;font-size:20px;color:#ffe39a}
+.reset{display:block;margin:16px auto 0;border:1px solid #d4ad58;border-radius:22px;padding:9px 20px;background:#073d31;color:#ffe9ac;font-weight:800}
+.note{text-align:center;color:#c8d8bf;font-size:11px;margin:14px 0 0}
+@media(max-width:370px){main{padding-left:6px;padding-right:6px}.food{border-width:4px}.ring{border-width:9px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">GREEDY <span>🦊</span> FOX</div><button class="icon-btn" id="sound" aria-label="Toggle sound">♪</button></header>
+<main>
+ <div class="topline"><div class="pill" id="round">Round 01</div><div class="pill">🍽️ Food Wheel</div></div>
+ <div class="wheel-wrap" id="wheel">
+  <div class="ring"></div>
+  <div class="spoke" style="transform:rotate(0deg)"></div><div class="spoke" style="transform:rotate(45deg)"></div>
+  <div class="spoke" style="transform:rotate(90deg)"></div><div class="spoke" style="transform:rotate(135deg)"></div>
+  <div class="food"><div class="emoji">🍩</div><div class="name">DONUT</div></div>
+  <div class="food"><div class="emoji">🍟</div><div class="name">FRIES</div></div>
+  <div class="food"><div class="emoji">🥗</div><div class="name">SALAD</div></div>
+  <div class="food"><div class="emoji">🍗</div><div class="name">CHICKEN</div></div>
+  <div class="food"><div class="emoji">🍕</div><div class="name">PIZZA</div></div>
+  <div class="food"><div class="emoji">🐟</div><div class="name">FISH</div></div>
+  <div class="food"><div class="emoji">🍰</div><div class="name">CAKE</div></div>
+  <div class="food"><div class="emoji">🍔</div><div class="name">BURGER</div></div>
+  <div class="center"><div class="fox">🦊</div><div id="countdown">READY</div><small id="resultLabel">Your next pick</small></div>
+ </div>
+ <button class="spin" id="spin">SPIN THE WHEEL</button>
+ <section class="panel"><div class="panel-title">RESULT HISTORY</div><div class="history" id="history"><span style="color:#c7d8c7;font-size:13px">Your food picks will appear here.</span></div><div class="status" id="status" aria-live="polite">Ready for a food pick?</div></section>
+ <div class="footer"><div class="stat">Round<strong id="roundStat">1</strong></div><div class="stat">Total picks<strong id="total">0</strong></div></div>
+ <button class="reset" id="reset">↻ Reset Game</button>
+ <p class="note">Just for fun · Random food picker · No bets or prizes</p>
+</main>
+</div>
 <script>
-(()=>{const foods=["Salad","Broccoli","Corn","Carrot","Chicken","Fish","Pizza","Burger"];
-const wheel=document.getElementById("wheel"),spin=document.getElementById("spin"),reset=document.getElementById("reset"),result=document.getElementById("result"),roundEl=document.getElementById("round"),last=document.getElementById("lastPick"),history=document.getElementById("historyList");
-let round=0,rotation=0,busy=false;
-spin.addEventListener("click",()=>{if(busy)return;busy=true;spin.disabled=reset.disabled=true;result.textContent="The fox is choosing…";
-const index=Math.floor(Math.random()*foods.length),target=(360-index*45-22.5+360)%360;rotation+=1800+target;wheel.style.transform=`rotate(${rotation}deg)`;
-setTimeout(()=>{round++;const food=foods[index];roundEl.textContent=round;last.textContent=food;result.textContent=`🦊 The fox picked: ${food}!`;
-if(history.firstElementChild?.textContent==="No spins yet")history.replaceChildren();const item=document.createElement("li");item.textContent=`#${round} · ${food}`;history.prepend(item);while(history.children.length>6)history.lastElementChild.remove();busy=false;spin.disabled=reset.disabled=false;},4700);});
-reset.addEventListener("click",()=>{if(busy)return;round=rotation=0;wheel.style.transition="none";wheel.style.transform="rotate(0deg)";void wheel.offsetWidth;wheel.style.transition="";roundEl.textContent="0";last.textContent="—";result.textContent="Ready when you are!";history.innerHTML="<li>No spins yet</li>";});
-})();
-</script></body></html>
+const foods=[{e:'🍩',n:'DONUT'},{e:'🍟',n:'FRIES'},{e:'🥗',n:'SALAD'},{e:'🍗',n:'CHICKEN'},{e:'🍕',n:'PIZZA'},{e:'🐟',n:'FISH'},{e:'🍰',n:'CAKE'},{e:'🍔',n:'BURGER'}];
+let round=1,total=0,busy=false;
+const $=id=>document.getElementById(id);
+function updateRound(){$('round').textContent='Round '+String(round).padStart(2,'0');$('roundStat').textContent=round;$('total').textContent=total;}
+$('spin').addEventListener('click',()=>{
+ if(busy)return;busy=true;$('spin').disabled=true;$('countdown').textContent='🌀';$('resultLabel').textContent='Picking...';$('status').textContent='The fox is choosing...';
+ const pick=Math.floor(Math.random()*foods.length);
+ const wheel=$('wheel');wheel.animate([{transform:'rotate(0deg)'},{transform:`rotate(${1440+pick*45}deg)`}],{duration:2400,easing:'cubic-bezier(.12,.75,.18,1)'});
+ setTimeout(()=>{
+  const f=foods[pick];total++;round++;$('countdown').textContent=f.e;$('resultLabel').textContent=f.n;$('status').textContent='Your food pick: '+f.e+' '+f.n;
+  const item=document.createElement('div');item.className='history-item';item.textContent=f.e;const tag=document.createElement('span');tag.textContent='NEW';item.appendChild(tag);$('history').prepend(item);
+  while($('history').children.length>8)$('history').lastElementChild.remove();
+  updateRound();busy=false;$('spin').disabled=false;
+ },2400);
+});
+$('reset').addEventListener('click',()=>{round=1;total=0;$('history').innerHTML='<span style="color:#c7d8c7;font-size:13px">Your food picks will appear here.</span>';$('countdown').textContent='READY';$('resultLabel').textContent='Your next pick';$('status').textContent='Ready for a food pick?';updateRound();});
+let muted=false;$('sound').addEventListener('click',()=>{muted=!muted;$('sound').textContent=muted?'×':'♪';});
+updateRound();
+</script>
+</body>
+</html>
