@@ -1,61 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Greedy Fox — Emerald Wheel Demo</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063f32">
+<title>Greedy Fox — Emerald Wheel</title>
 <style>
-:root{--green:#063f32;--deep:#032a23;--gold:#e7c66b;--cream:#fff4d5}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--cream);background:radial-gradient(circle at 50% 20%,#16775a 0,#07513f 38%,#032a23 100%);display:flex;justify-content:center;align-items:center;padding:22px}
-main{width:min(920px,100%);text-align:center}
-h1{font-size:clamp(2rem,6vw,3.6rem);color:var(--gold);text-shadow:0 3px 12px #001b15;margin:8px 0}
-.sub{letter-spacing:3px;text-transform:uppercase;color:#d8c58d;font:12px Arial,sans-serif}
-.game{margin:22px auto;padding:22px;border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,#0b6049dd,#032a23ee);box-shadow:0 18px 50px #001b1599;max-width:650px}
-.wheel-wrap{position:relative;width:min( min(76vw,430px),100%);aspect-ratio:1;margin:12px auto 22px}
-.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 5px #744e20,0 12px 30px #001b15;position:relative;overflow:hidden;background:conic-gradient(#e5bd57 0 45deg,#17664c 45deg 90deg,#dcae45 90deg 135deg,#0d513f 135deg 180deg,#e5bd57 180deg 225deg,#17664c 225deg 270deg,#dcae45 270deg 315deg,#0d513f 315deg 360deg);transition:transform 4s cubic-bezier(.12,.72,.08,1)}
-.slice{position:absolute;left:50%;top:50%;width:44%;transform-origin:0 0;font:bold clamp(11px,2vw,15px) Arial,sans-serif;color:#fff8dc;text-shadow:0 1px 3px #18251d}
-.s1{transform:rotate(22.5deg) translate(8px,-10px)}.s2{transform:rotate(67.5deg) translate(8px,-10px)}.s3{transform:rotate(112.5deg) translate(8px,-10px)}.s4{transform:rotate(157.5deg) translate(8px,-10px)}.s5{transform:rotate(202.5deg) translate(8px,-10px)}.s6{transform:rotate(247.5deg) translate(8px,-10px)}.s7{transform:rotate(292.5deg) translate(8px,-10px)}.s8{transform:rotate(337.5deg) translate(8px,-10px)}
-.pointer{position:absolute;z-index:3;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:38px solid #fff0bd;filter:drop-shadow(0 3px 2px #111)}
-.hub{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:24%;aspect-ratio:1;border-radius:50%;border:5px solid var(--gold);background:radial-gradient(circle,#197553,#032d24);display:grid;place-items:center;font-size:clamp(30px,8vw,52px);box-shadow:0 4px 12px #001b15}
-button{border:2px solid var(--gold);background:linear-gradient(#f1d681,#c38c2e);color:#2b210c;font-weight:bold;font-size:17px;letter-spacing:2px;padding:14px 34px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #76521f}
-button:disabled{opacity:.6;cursor:wait}
-.result{min-height:34px;margin:18px 0 6px;color:#ffe29a;font-size:22px}
-.stats{font:14px Arial,sans-serif;color:#d5e7d9}
-footer{font:11px Arial,sans-serif;color:#c2d5c8;margin-top:16px}
-</style>
-</head>
-<body>
-<main>
-<div class="sub">A playful spin-the-wheel demo</div>
-<h1>🦊 Greedy Fox</h1>
-<div class="game">
-<div class="wheel-wrap">
-<div class="pointer"></div>
-<div class="wheel" id="wheel">
-<div class="slice s1">SALAD</div><div class="slice s2">BROCCOLI</div>
-<div class="slice s3">CORN</div><div class="slice s4">CARROT</div>
-<div class="slice s5">CHICKEN</div><div class="slice s6">FISH</div>
-<div class="slice s7">PIZZA</div><div class="slice s8">BURGER</div>
-</div><div class="hub">🦊</div>
-</div>
-<button id="spin">SPIN</button>
-<div class="result" id="result">Ready to spin?</div>
-<div class="stats">Round: <span id="round">0</span></div>
-</div>
-<footer>Demo only · Random food reveal · No betting or prizes</footer>
-</main>
+:root{--green:#063f32;--deep:#032a23;--gold:#e7c66b;--cream:#fff4d5;--mint:#b9e0c8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 8%,#238461 0,#0b5944 35%,#032a23 100%);display:grid;place-items:center}
+main{width:min(940px,100%);text-align:center}.topline{font:700 11px Arial;letter-spacing:3px;text-transform:uppercase;color:#e9d69a}
+h1{font-size:clamp(2.2rem,7vw,4rem);color:var(--gold);text-shadow:0 4px 14px #001b15;margin:7px 0 2px}.tagline{color:#d5e7d9;font:14px Arial}
+.panel{max-width:700px;margin:22px auto 0;padding:clamp(14px,4vw,28px);border:2px solid var(--gold);border-radius:28px;background:linear-gradient(145deg,#0b6049ed,#032a23f2);box-shadow:0 18px 50px #001b1599}
+.wheel-wrap{position:relative;width:min(78vw,440px);aspect-ratio:1;margin:8px auto 24px}
+.wheel{width:100%;height:100%;border-radius:50%;border:8px solid var(--gold);box-shadow:0 0 0 5px #744e20,0 12px 30px #001b15;position:relative;overflow:hidden;transition:transform 4.6s cubic-bezier(.12,.72,.08,1);background:conic-gradient(from -22.5deg,#e5bd57 0 45deg,#17664c 45deg 90deg,#dcae45 90deg 135deg,#0d513f 135deg 180deg,#e5bd57 180deg 225deg,#17664c 225deg 270deg,#dcae45 270deg 315deg,#0d513f 315deg 360deg)}
+.slice{position:absolute;left:50%;top:50%;width:44%;transform-origin:0 0;font:bold clamp(10px,2.3vw,15px) Arial;color:#fff8dc;text-shadow:0 2px 3px #18251d;white-space:nowrap}
+.s1{transform:rotate(22.5deg) translate(9px,-10px)}.s2{transform:rotate(67.5deg) translate(9px,-10px)}.s3{transform:rotate(112.5deg) translate(9px,-10px)}.s4{transform:rotate(157.5deg) translate(9px,-10px)}.s5{transform:rotate(202.5deg) translate(9px,-10px)}.s6{transform:rotate(247.5deg) translate(9px,-10px)}.s7{transform:rotate(292.5deg) translate(9px,-10px)}.s8{transform:rotate(337.5deg) translate(9px,-10px)}
+.pointer{position:absolute;z-index:4;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:40px solid #fff0bd;filter:drop-shadow(0 3px 2px #111)}
+.hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:25%;aspect-ratio:1;border-radius:50%;border:5px solid var(--gold);background:radial-gradient(circle,#197553,#032d24);display:grid;place-items:center;font-size:clamp(32px,8vw,55px);box-shadow:0 4px 12px #001b15}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}button{border:2px solid var(--gold);background:linear-gradient(#f1d681,#c38c2e);color:#2b210c;font-weight:bold;font-size:16px;letter-spacing:1.5px;padding:13px 28px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #76521f;touch-action:manipulation}
+button.secondary{background:linear-gradient(#1c7658,#084431);color:var(--cream);box-shadow:0 5px 0 #02271e}button:disabled{opacity:.6;cursor:wait}
+.result{min-height:36px;margin:20px 0 8px;color:#ffe29a;font-size:clamp(19px,4vw,25px);font-weight:bold}
+.stats{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font:13px Arial;color:var(--mint);margin-top:10px}
+.history{margin:18px auto 0;max-width:520px;text-align:left;border-top:1px solid #d9bd6c66;padding-top:12px}.history h2{font:700 13px Arial;letter-spacing:1px;color:var(--gold);text-align:center}
+#historyList{list-style:none;padding:0;margin:8px 0 0;display:flex;gap:7px;flex-wrap:wrap;justify-content:center}#historyList li{font:12px Arial;padding:7px 10px;border:1px solid #d9bd6c66;border-radius:99px;background:#ffffff0b}
+.note{font:11px Arial;color:#c2d5c8;margin:16px 0 0}@media(max-width:420px){body{padding:10px}.panel{border-radius:22px}.wheel{border-width:6px}.slice{font-size:9px}.actions button{padding:12px 22px}}
+</style></head>
+<body><main>
+<div class="topline">Emerald Wheel · Food Spin Demo</div><h1>🦊 Greedy Fox</h1><div class="tagline">Give the wheel a spin and see what the fox picks!</div>
+<section class="panel" aria-label="Greedy Fox game">
+<div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel" aria-label="Eight food choices">
+<div class="slice s1">SALAD</div><div class="slice s2">BROCCOLI</div><div class="slice s3">CORN</div><div class="slice s4">CARROT</div><div class="slice s5">CHICKEN</div><div class="slice s6">FISH</div><div class="slice s7">PIZZA</div><div class="slice s8">BURGER</div>
+</div><div class="hub">🦊</div></div>
+<div class="actions"><button id="spin" type="button">SPIN THE WHEEL</button><button id="reset" class="secondary" type="button">RESET</button></div>
+<div class="result" id="result" role="status" aria-live="polite">Ready when you are!</div>
+<div class="stats"><span>ROUND: <strong id="round">0</strong></span><span>LAST PICK: <strong id="lastPick">—</strong></span></div>
+<div class="history"><h2>RECENT PICKS</h2><ul id="historyList"><li>No spins yet</li></ul></div>
+<p class="note">Demo game · Random food reveal · No betting or prizes</p>
+</section></main>
 <script>
-const foods=["Salad","Broccoli","Corn","Carrot","Chicken","Fish","Pizza","Burger"];
+(()=>{const foods=["Salad","Broccoli","Corn","Carrot","Chicken","Fish","Pizza","Burger"];
+const wheel=document.getElementById("wheel"),spin=document.getElementById("spin"),reset=document.getElementById("reset"),result=document.getElementById("result"),roundEl=document.getElementById("round"),last=document.getElementById("lastPick"),history=document.getElementById("historyList");
 let round=0,rotation=0,busy=false;
-const wheel=document.getElementById("wheel"),button=document.getElementById("spin"),result=document.getElementById("result");
-button.addEventListener("click",()=>{
- if(busy)return;busy=true;button.disabled=true;result.textContent="The fox is choosing…";
- const index=Math.floor(Math.random()*foods.length);
- rotation+=1440+(360-index*45-22.5+360)%360;
- wheel.style.transform=`rotate(${rotation}deg)`;
- setTimeout(()=>{round++;document.getElementById("round").textContent=round;result.textContent="🦊 The fox picked: "+foods[index]+"!";busy=false;button.disabled=false;},4100);
-});
-</script>
-</body>
-</html>
+spin.addEventListener("click",()=>{if(busy)return;busy=true;spin.disabled=reset.disabled=true;result.textContent="The fox is choosing…";
+const index=Math.floor(Math.random()*foods.length),target=(360-index*45-22.5+360)%360;rotation+=1800+target;wheel.style.transform=`rotate(${rotation}deg)`;
+setTimeout(()=>{round++;const food=foods[index];roundEl.textContent=round;last.textContent=food;result.textContent=`🦊 The fox picked: ${food}!`;
+if(history.firstElementChild?.textContent==="No spins yet")history.replaceChildren();const item=document.createElement("li");item.textContent=`#${round} · ${food}`;history.prepend(item);while(history.children.length>6)history.lastElementChild.remove();busy=false;spin.disabled=reset.disabled=false;},4700);});
+reset.addEventListener("click",()=>{if(busy)return;round=rotation=0;wheel.style.transition="none";wheel.style.transform="rotate(0deg)";void wheel.offsetWidth;wheel.style.transition="";roundEl.textContent="0";last.textContent="—";result.textContent="Ready when you are!";history.innerHTML="<li>No spins yet</li>";});
+})();
+</script></body></html>
