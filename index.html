@@ -1,94 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#062f27">
-<title>Greedy Fox — Food Wheel</title>
+<title>Greedy Fox</title>
 <style>
-:root{--deep:#052d25;--green:#07513f;--green2:#0b6b50;--gold:#e6bd58;--cream:#fff0b7;--ink:#241b0b}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#020b09;color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;justify-content:center;padding:14px}
-.app{width:min(100%,520px);min-height:calc(100vh - 28px);border:3px solid var(--gold);border-radius:30px;background:radial-gradient(ellipse at 50% 43%,#28603d 0%,#123f30 46%,#062d25 82%);box-shadow:0 0 0 7px #0a201a,0 18px 50px #000;overflow:hidden;position:relative}
-header{height:76px;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #b58e3d66;background:#06372d;position:relative}
-.brand{font-size:clamp(22px,6vw,29px);font-weight:900;letter-spacing:1px;color:#ffdf80;text-shadow:0 2px #79531b}
-.brand span{margin:0 8px}
-.icon-btn{position:absolute;right:16px;width:44px;height:44px;border:1px solid #c6a44e;border-radius:50%;background:#0a4939;color:#ffe6a0;font-size:22px}
-main{padding:18px 12px 24px}
-.topline{display:flex;justify-content:space-between;align-items:center;margin:0 8px 10px}
-.pill{border:1px solid #c4a34c;border-radius:30px;padding:8px 17px;background:#093e31;font-weight:800}
-.wheel-wrap{width:min(94vw,440px);aspect-ratio:1;margin:6px auto 22px;position:relative;display:grid;place-items:center}
-.ring{position:absolute;inset:8%;border:12px solid #b88936;border-radius:50%;box-shadow:inset 0 0 0 7px #f4d77b,0 0 0 4px #513817,0 10px 24px #0008;background:radial-gradient(circle,#173e2d 0 55%,#6c4a1d 56% 59%,transparent 60%)}
-.spoke{position:absolute;width:3px;height:40%;background:#d7ad4f;left:calc(50% - 1.5px);top:10%;transform-origin:50% 100%;opacity:.8}
-.food{position:absolute;width:25%;aspect-ratio:1;border:6px solid #e7c35f;border-radius:50%;background:radial-gradient(circle at 35% 25%,#16765a,#064637 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 5px 10px #0008;transform:translate(-50%,-50%);z-index:2}
-.food .emoji{font-size:clamp(28px,8vw,43px);line-height:1.1}
-.food .name{font-size:clamp(9px,2.5vw,12px);font-weight:800;margin-top:3px;color:#fff1bb}
-.food:nth-of-type(2){left:50%;top:10%}.food:nth-of-type(3){left:78%;top:23%}.food:nth-of-type(4){left:90%;top:50%}.food:nth-of-type(5){left:78%;top:77%}.food:nth-of-type(6){left:50%;top:90%}.food:nth-of-type(7){left:22%;top:77%}.food:nth-of-type(8){left:10%;top:50%}.food:nth-of-type(9){left:22%;top:23%}
-.center{position:absolute;z-index:4;width:43%;aspect-ratio:1;border-radius:50%;border:9px solid #dcb44e;background:radial-gradient(circle at 45% 30%,#e8b45b,#995a22 58%,#4b3019);box-shadow:0 0 0 5px #62441d,0 8px 18px #0009;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
-.fox{font-size:clamp(42px,12vw,66px);line-height:1.1}
-#countdown{font-size:23px;font-weight:900;color:#fff2bd;margin-top:2px}
-.center small{font-size:11px;color:#fff6d6}
-.spin{display:block;margin:0 auto 18px;border:2px solid #ffe49a;border-radius:28px;padding:14px 48px;background:linear-gradient(#f7d979,#bd852c);color:#34220b;font-size:19px;font-weight:1000;letter-spacing:1px;box-shadow:0 5px 0 #75501e;cursor:pointer}
-.spin:disabled{opacity:.65;cursor:wait}
-.panel{margin:14px 8px 0;padding:14px;border:1px solid #c49b45;border-radius:22px;background:#052e26d9;box-shadow:inset 0 0 0 2px #ffffff0b}
-.panel-title{font-weight:900;color:#ffe6a0;margin-bottom:10px}
-.history{display:flex;gap:8px;flex-wrap:wrap;min-height:42px}
-.history-item{width:42px;height:42px;border-radius:50%;background:#0a5844;border:2px solid #d5ad50;display:grid;place-items:center;font-size:24px;position:relative}
-.history-item span{position:absolute;bottom:-13px;font-size:8px;background:#f1d16e;color:#2b210e;padding:1px 5px;border-radius:8px;font-weight:900}
-.status{text-align:center;font-weight:900;color:#a8edc9;min-height:24px;margin:10px 0 0}
-.footer{display:flex;gap:10px;margin:14px 8px 0}
-.stat{flex:1;border:1px solid #c49b45;border-radius:18px;padding:12px;background:#073c30;text-align:center}
-.stat strong{display:block;font-size:20px;color:#ffe39a}
-.reset{display:block;margin:16px auto 0;border:1px solid #d4ad58;border-radius:22px;padding:9px 20px;background:#073d31;color:#ffe9ac;font-weight:800}
-.note{text-align:center;color:#c8d8bf;font-size:11px;margin:14px 0 0}
-@media(max-width:370px){main{padding-left:6px;padding-right:6px}.food{border-width:4px}.ring{border-width:9px}}
+*{box-sizing:border-box}body{margin:0;background:#020806;color:#fff0b7;font-family:Arial,system-ui,sans-serif;display:flex;justify-content:center;padding:12px}
+.shell{width:min(100%,470px);min-height:calc(100vh - 24px);background:#082f27;border:3px solid #cba34d;border-radius:34px;overflow:hidden;box-shadow:0 0 0 7px #071c17,0 18px 45px #000}
+header{height:70px;background:#07372e;border-bottom:2px solid #b38d43;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;font-size:25px;letter-spacing:1px;color:#ffe18a}
+header button{position:absolute;right:14px;top:14px;border:1px solid #b99a50;border-radius:50%;width:40px;height:40px;background:#0b493b;color:#ffe7a2;font-size:19px}
+main{padding:16px 13px 22px;background:radial-gradient(ellipse at 50% 50%,#36583b,#153c30 55%,#082f27)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 8px 6px}.round{border:1px solid #c5a34e;border-radius:24px;background:#0b4033;padding:8px 18px;font-weight:800}.tools{display:flex;gap:10px}.tools button{width:48px;height:48px;border-radius:50%;border:1px solid #c5a34e;background:#0b4033;color:#ffe6a0;font-size:22px}
+.wheel{width:min(90vw,390px);aspect-ratio:1;margin:8px auto 15px;position:relative;display:grid;place-items:center}
+.track{position:absolute;inset:9%;border:10px solid #b78d3b;border-radius:50%;box-shadow:inset 0 0 0 5px #f2d274,0 0 0 3px #5a411d;background:radial-gradient(circle,#1d422e 0 55%,#70501f 56% 60%,transparent 61%)}
+.spoke{position:absolute;left:50%;top:10%;height:40%;width:3px;background:#d2aa52;transform-origin:50% 100%;opacity:.75}.spoke:nth-child(2){transform:rotate(45deg)}.spoke:nth-child(3){transform:rotate(90deg)}.spoke:nth-child(4){transform:rotate(135deg)}
+.node{position:absolute;width:25%;aspect-ratio:1;border:6px solid #dfb94e;border-radius:50%;background:radial-gradient(circle at 35% 25%,#16745b,#064536 72%);display:flex;align-items:center;justify-content:center;flex-direction:column;transform:translate(-50%,-50%);box-shadow:0 5px 12px #0008;z-index:2}
+.node .emoji{font-size:clamp(29px,8vw,42px);line-height:1.1}.node small{position:absolute;bottom:-15px;background:#261d0b;border:2px solid #d4ae4e;border-radius:16px;padding:3px 12px;font-size:13px;font-weight:900;color:#ffe9a6}
+.n0{left:50%;top:10%}.n1{left:78%;top:23%}.n2{left:90%;top:50%}.n3{left:78%;top:77%}.n4{left:50%;top:90%}.n5{left:22%;top:77%}.n6{left:10%;top:50%}.n7{left:22%;top:23%}
+.hub{position:absolute;z-index:4;width:43%;aspect-ratio:1;border-radius:50%;border:9px solid #d9b24c;background:radial-gradient(circle at 45% 28%,#edbd67,#a96b2c 60%,#4b3019);box-shadow:0 0 0 5px #64451e,0 8px 20px #0009;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.fox{font-size:clamp(42px,12vw,61px);line-height:1.1}.timer{font-size:25px;font-weight:900;color:#fff0bd;margin-top:4px}.hub small{font-size:11px;color:#fff6d7}
+.spin{display:block;margin:0 auto 17px;padding:13px 42px;border:2px solid #ffe49b;border-radius:30px;background:linear-gradient(#f5d779,#bd852c);color:#32220b;font-size:18px;font-weight:1000;box-shadow:0 5px 0 #75501e}
+.panel{border:1px solid #a98742;border-radius:21px;background:#062e26;padding:12px 13px;margin:0 7px}.label{font-weight:900;color:#ffe8a3;margin-bottom:8px}.history{display:flex;align-items:center;gap:7px;min-height:45px;overflow:hidden}.history .tag{font-size:11px;font-weight:900;margin-right:2px}.item{position:relative;width:42px;height:42px;flex:0 0 42px;border:2px solid #caa44b;border-radius:50%;background:#0a5541;display:grid;place-items:center;font-size:24px}.item.new:after{content:"NEW";position:absolute;bottom:-13px;background:#f0d06b;color:#30210c;border-radius:10px;padding:1px 5px;font-size:9px;font-weight:900}
+.status{text-align:center;color:#9fe7c2;font-weight:800;min-height:22px;margin-top:11px}
+.stats{display:flex;gap:10px;margin:14px 7px 0}.stat{flex:1;border:1px solid #9c8040;border-radius:17px;padding:12px;background:#073b30;display:flex;align-items:center;gap:9px;color:#f7e7b6;font-size:14px}.stat b{display:block;font-size:20px;color:#ffe18a}
+.reset{display:block;margin:14px auto 0;border:1px solid #c5a34e;border-radius:22px;background:#0a4537;color:#ffe7a3;padding:9px 22px;font-weight:800}.note{text-align:center;color:#c6d6c6;font-size:10px;margin:12px 0 0}
+@media(max-width:360px){main{padding-left:7px;padding-right:7px}.node{border-width:4px}.track{border-width:8px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header><div class="brand">GREEDY <span>🦊</span> FOX</div><button class="icon-btn" id="sound" aria-label="Toggle sound">♪</button></header>
+<body><div class="shell">
+<header>GREEDY 🦊 FOX <button id="settings" aria-label="Settings">⚙</button></header>
 <main>
- <div class="topline"><div class="pill" id="round">Round 01</div><div class="pill">🍽️ Food Wheel</div></div>
- <div class="wheel-wrap" id="wheel">
-  <div class="ring"></div>
-  <div class="spoke" style="transform:rotate(0deg)"></div><div class="spoke" style="transform:rotate(45deg)"></div>
-  <div class="spoke" style="transform:rotate(90deg)"></div><div class="spoke" style="transform:rotate(135deg)"></div>
-  <div class="food"><div class="emoji">🍩</div><div class="name">DONUT</div></div>
-  <div class="food"><div class="emoji">🍟</div><div class="name">FRIES</div></div>
-  <div class="food"><div class="emoji">🥗</div><div class="name">SALAD</div></div>
-  <div class="food"><div class="emoji">🍗</div><div class="name">CHICKEN</div></div>
-  <div class="food"><div class="emoji">🍕</div><div class="name">PIZZA</div></div>
-  <div class="food"><div class="emoji">🐟</div><div class="name">FISH</div></div>
-  <div class="food"><div class="emoji">🍰</div><div class="name">CAKE</div></div>
-  <div class="food"><div class="emoji">🍔</div><div class="name">BURGER</div></div>
-  <div class="center"><div class="fox">🦊</div><div id="countdown">READY</div><small id="resultLabel">Your next pick</small></div>
- </div>
- <button class="spin" id="spin">SPIN THE WHEEL</button>
- <section class="panel"><div class="panel-title">RESULT HISTORY</div><div class="history" id="history"><span style="color:#c7d8c7;font-size:13px">Your food picks will appear here.</span></div><div class="status" id="status" aria-live="polite">Ready for a food pick?</div></section>
- <div class="footer"><div class="stat">Round<strong id="roundStat">1</strong></div><div class="stat">Total picks<strong id="total">0</strong></div></div>
- <button class="reset" id="reset">↻ Reset Game</button>
- <p class="note">Just for fun · Random food picker · No bets or prizes</p>
-</main>
+<div class="top"><div class="round" id="round">Round 01</div><div class="tools"><button aria-label="Trophy">🏆</button></div></div>
+<div class="wheel" id="wheel">
+<div class="track"></div><div class="spoke"></div><div class="spoke"></div><div class="spoke"></div><div class="spoke"></div>
+<div class="node n0"><span class="emoji">🍩</span><small>DONUT</small></div>
+<div class="node n1"><span class="emoji">🍟</span><small>FRIES</small></div>
+<div class="node n2"><span class="emoji">🥗</span><small>SALAD</small></div>
+<div class="node n3"><span class="emoji">🍗</span><small>CHICKEN</small></div>
+<div class="node n4"><span class="emoji">🍕</span><small>PIZZA</small></div>
+<div class="node n5"><span class="emoji">🐟</span><small>FISH</small></div>
+<div class="node n6"><span class="emoji">🍰</span><small>CAKE</small></div>
+<div class="node n7"><span class="emoji">🍔</span><small>BURGER</small></div>
+<div class="hub"><div class="fox">🦊</div><div class="timer" id="picked">15s</div><small id="sub">Next Result</small></div>
 </div>
+<button class="spin" id="spin">SPIN</button>
+<section class="panel"><div class="label">Result</div><div class="history" id="history"><span class="tag">PICKS</span></div><div class="status" id="status">Tap SPIN to choose a food</div></section>
+<div class="stats"><div class="stat">🦊 <span>Round Picks<b id="total">0</b></span></div><div class="stat">🍽️ <span>Last Food<b id="last">—</b></span></div></div>
+<button class="reset" id="reset">↻ Reset</button><p class="note">Food wheel demo · Just for fun · No betting or prizes</p>
+</main></div>
 <script>
-const foods=[{e:'🍩',n:'DONUT'},{e:'🍟',n:'FRIES'},{e:'🥗',n:'SALAD'},{e:'🍗',n:'CHICKEN'},{e:'🍕',n:'PIZZA'},{e:'🐟',n:'FISH'},{e:'🍰',n:'CAKE'},{e:'🍔',n:'BURGER'}];
+const foods=[['🍩','DONUT'],['🍟','FRIES'],['🥗','SALAD'],['🍗','CHICKEN'],['🍕','PIZZA'],['🐟','FISH'],['🍰','CAKE'],['🍔','BURGER']];
 let round=1,total=0,busy=false;
-const $=id=>document.getElementById(id);
-function updateRound(){$('round').textContent='Round '+String(round).padStart(2,'0');$('roundStat').textContent=round;$('total').textContent=total;}
-$('spin').addEventListener('click',()=>{
- if(busy)return;busy=true;$('spin').disabled=true;$('countdown').textContent='🌀';$('resultLabel').textContent='Picking...';$('status').textContent='The fox is choosing...';
- const pick=Math.floor(Math.random()*foods.length);
- const wheel=$('wheel');wheel.animate([{transform:'rotate(0deg)'},{transform:`rotate(${1440+pick*45}deg)`}],{duration:2400,easing:'cubic-bezier(.12,.75,.18,1)'});
- setTimeout(()=>{
-  const f=foods[pick];total++;round++;$('countdown').textContent=f.e;$('resultLabel').textContent=f.n;$('status').textContent='Your food pick: '+f.e+' '+f.n;
-  const item=document.createElement('div');item.className='history-item';item.textContent=f.e;const tag=document.createElement('span');tag.textContent='NEW';item.appendChild(tag);$('history').prepend(item);
-  while($('history').children.length>8)$('history').lastElementChild.remove();
-  updateRound();busy=false;$('spin').disabled=false;
- },2400);
-});
-$('reset').addEventListener('click',()=>{round=1;total=0;$('history').innerHTML='<span style="color:#c7d8c7;font-size:13px">Your food picks will appear here.</span>';$('countdown').textContent='READY';$('resultLabel').textContent='Your next pick';$('status').textContent='Ready for a food pick?';updateRound();});
-let muted=false;$('sound').addEventListener('click',()=>{muted=!muted;$('sound').textContent=muted?'×':'♪';});
-updateRound();
-</script>
-</body>
-</html>
+const $=x=>document.getElementById(x);
+$('spin').onclick=()=>{if(busy)return;busy=true;$('spin').disabled=true;$('picked').textContent='🌀';$('sub').textContent='Choosing...';$('status').textContent='Fox is choosing your food...';let i=Math.floor(Math.random()*foods.length);$('wheel').animate([{transform:'rotate(0deg)'},{transform:`rotate(${1440+i*45}deg)`}],{duration:2300,easing:'cubic-bezier(.12,.75,.18,1)'});setTimeout(()=>{let [e,n]=foods[i];total++;round++;$('picked').textContent=e;$('sub').textContent=n;$('round').textContent='Round '+String(round).padStart(2,'0');$('total').textContent=total;$('last').textContent=n;$('status').textContent='Selected: '+e+' '+n;let el=document.createElement('div');el.className='item new';el.textContent=e;$('history').prepend(el);while($('history').children.length>7)$('history').lastElementChild.remove();busy=false;$('spin').disabled=false},2300)};
+$('reset').onclick=()=>{round=1;total=0;$('round').textContent='Round 01';$('total').textContent='0';$('last').textContent='—';$('picked').textContent='15s';$('sub').textContent='Next Result';$('history').innerHTML='<span class="tag">PICKS</span>';$('status').textContent='Tap SPIN to choose a food';};
+$('settings').onclick=()=>alert('Greedy Fox food-wheel demo settings');
+</script></body></html>
